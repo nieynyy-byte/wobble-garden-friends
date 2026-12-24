@@ -1,4 +1,4 @@
-# Wobble Garden, friends edition
+# Wobble Friends: Song Garden, friends edition
 
 A small private play test. The game file is encrypted and needs the code from its maker.
 
