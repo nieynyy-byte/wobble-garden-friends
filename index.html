@@ -22,7 +22,7 @@ async function open(code) {
 }
 function start(d) {
   const url = s => URL.createObjectURL(new Blob([s], { type: 'text/javascript' })), core = url(d.core), three = url(d.three.replaceAll('./three.core.js', core));
-  const game = url(d.game.replace('./three.module.js', three).replace("'lamejs.iife.js'", JSON.stringify(url(d.lame)))), page = new DOMParser().parseFromString(d.html, 'text/html');
+  const game = url(d.game.replace('./three.module.js', three).replace('./mp3.js', url(d.mp3))), page = new DOMParser().parseFromString(d.html, 'text/html');
   document.head.replaceChildren(...page.head.childNodes); document.body.replaceChildren(...page.body.childNodes); document.body.removeAttribute('style');
   const add = (src, type) => new Promise((ok, no) => { const s = document.createElement('script'); if (type) s.type = type; s.onload = ok; s.onerror = no; s.src = src; document.body.append(s); });
   return add(url(d.pre)).then(() => add(game, 'module'));
